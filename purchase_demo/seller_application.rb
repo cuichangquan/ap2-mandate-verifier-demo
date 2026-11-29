@@ -20,21 +20,31 @@ module PurchaseDemo
   end
 
   class PurchaseHandler
+    COMMANDS = %w[offer purchase status recover].freeze
+
     def self.call(message:, context:)
       raise ArgumentError, 'unauthorized principal' unless context[:principal_id] == 'purchase-demo-buyer'
-      command = message.fetch(:parts).first.fetch(:text)
-      payload = message.fetch(:metadata).fetch('purchase_demo')
-      raise ArgumentError, 'invalid payload' unless payload.is_a?(Hash)
+      parts = message.fetch(:parts)
+      part = parts.first
+      data = part[:data] if parts.one? && part.is_a?(Hash) && part[:media_type] == 'application/json'
+      unless data.is_a?(Hash) && data.size == 2 && data.key?('command') && data.key?('payload') &&
+          !message[:metadata]&.key?('purchase_demo')
+        raise A2A::Rails::RejectedTask, 'Send one JSON Data Part with command and payload'
+      end
+      command, payload = data.values_at('command', 'payload')
+      unless COMMANDS.include?(command) && payload.is_a?(Hash)
+        raise A2A::Rails::RejectedTask, 'Invalid purchase command or payload'
+      end
       Runtime.seller.call(command, payload)
     end
   end
 
   class PurchaseAgent < A2A::Rails::Agent
     name 'Synthetic Purchase Seller'
-    description 'Application-defined AP2 metadata profile over A2A 1.0; no real payments'
+    description 'Application-defined AP2 payload in A2A 1.0 Data Parts; no real payments'
     version '1.0'
     skill :purchase, description: 'Evaluate synthetic purchases', tags: ['synthetic-purchase'],
-      handler: PurchaseHandler, output_modes: ['application/json']
+      handler: PurchaseHandler, input_modes: ['application/json'], output_modes: ['application/json']
   end
 
   class SellerApplication < Rails::Application
@@ -46,7 +56,7 @@ module PurchaseDemo
     config.logger = Logger.new(File::NULL)
     config.action_dispatch.show_exceptions = :none
     config.consider_all_requests_local = false
-    config.filter_parameters += [:metadata, :payload, :authorization]
+    config.filter_parameters += [:metadata, :data, :payload, :authorization]
   end
 
   A2A::Rails.configure do |config|

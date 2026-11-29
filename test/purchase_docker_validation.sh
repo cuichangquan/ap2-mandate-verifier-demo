@@ -17,6 +17,9 @@ $COMPOSE exec -T authority timeout 180 sh -c '
   bundle exec ruby test/purchase_locale_test.rb
 '
 $COMPOSE exec -T buyer timeout 30 bundle exec ruby test/purchase_tls_boundaries.rb
+$COMPOSE exec -T seller timeout 30 bundle exec ruby test/purchase_data_wire_test.rb
+data_id=$($COMPOSE exec -T authority timeout 30 bundle exec ruby -r ./purchase_demo/runtime -e 'puts PurchaseDemo::Runtime.authority.approve(id: SecureRandom.uuid, scenario: "valid")')
+$COMPOSE exec -T buyer timeout 30 bundle exec ruby test/purchase_data_parts.rb "$data_id"
 $COMPOSE exec -T authority timeout 180 bundle exec ruby test/purchase_integration.rb
 concurrency_id=$($COMPOSE exec -T authority timeout 30 bundle exec ruby -r ./purchase_demo/runtime -e 'puts PurchaseDemo::Runtime.authority.approve(id: SecureRandom.uuid, scenario: "valid")')
 $COMPOSE exec -T buyer timeout 30 bundle exec ruby test/purchase_http_concurrency.rb "$concurrency_id"

@@ -168,8 +168,9 @@ Published dependencies are **`ap2_mandate_verifier = 1.7.0`** and **`a2a-rails =
 - Checkout uses `AP2MandateVerifier::ConditionalCheckout::PROFILE_REF` (`ap2.checkout.single_merchant_multi_item`). This scenario has one product, tea, while using the profile's quantity requirements.
 - Payment uses `AP2MandateVerifier::Payment::PROFILE_REF` (`ap2.payment.single.complete.1`). SDK results such as `verified_research` retain their scoped meaning; they are not production certification or complete specification conformance.
 - A2A uses **protocol 1.0**, JSON-RPC 2.0 envelopes and `A2A-Version: 1.0`. The Gem and protocol have separate version numbers.
-- This **application-defined profile** uses a `SendMessage` text Part for a command, `message.metadata.purchase_demo` for AP2 payloads and a Task data Artifact for Hash results.
-- This demo continues to use text input and message metadata. Formal AP2 DataPart input, Agent Card extension declaration and extension negotiation are not implemented. **This demo does not claim formal AP2 A2A extension support.**
+- Buyer sends one JSON Data Part in `SendMessage`: `{"data":{"command":"offer","payload":{"purchase_id":"..."}},"mediaType":"application/json"}`. The `:purchase` Skill declares `application/json` for input and output. The Handler checks the normalized Hash and passes the payload to the same purchase service; the result is returned in a Task Data Artifact.
+- The Buyer and Seller must be updated together. The old text Part + `metadata.purchase_demo` contract is rejected. The new JSON envelope keeps signed JWS and SD-JWT strings unchanged; it does not replace role authentication, TLS or durable payment idempotency.
+- This is an **application-defined profile** in a standard A2A Data Part. It does not declare or negotiate a formal AP2 A2A extension.
 
 | File | Responsibility and main APIs |
 | --- | --- |

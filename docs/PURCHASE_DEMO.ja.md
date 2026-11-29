@@ -168,8 +168,9 @@ docker compose -f compose.purchase.yml down -v
 - Checkoutは`AP2MandateVerifier::ConditionalCheckout::PROFILE_REF`（`ap2.checkout.single_merchant_multi_item`）のmulti-item条件付きprofileです。この例の商品種類はお茶1種ですが、同profileの数量要件を使います。
 - Paymentは`AP2MandateVerifier::Payment::PROFILE_REF`（`ap2.payment.single.complete.1`）の標準Payment profileです。SDKの`verified_research`等の判定範囲を本番認証・全面的な仕様適合へ読み替えません。
 - A2Aは**protocol 1.0**、JSON-RPC 2.0 envelope、`A2A-Version: 1.0`です。Gemとプロトコルのバージョン番号は別です。
-- `SendMessage`のtext Partをコマンド、`message.metadata.purchase_demo`をAP2 payloadに使い、Hash結果をTaskのdata Artifactで返す**アプリ定義profile**です。
-- このデモの入力は引き続きtextとメッセージのメタデータです。正式なAP2 DataPart入力、Agent Card extension宣言、extension negotiationは実装していません。**正式なAP2 A2A extension対応とは主張しません。**
+- Buyerは`SendMessage`でJSON Data Partを1つ送ります。例: `{"data":{"command":"offer","payload":{"purchase_id":"..."}},"mediaType":"application/json"}`。`:purchase` Skillは入出力に`application/json`を宣言し、Handlerは正規化済みHashを確認して既存の購入処理へ渡します。結果はTaskのData Artifactで返します。
+- BuyerとSellerは同時に更新してください。旧text Part＋`metadata.purchase_demo`は受け付けません。外側のJSON形式は変わりますが、署名済みJWS・SD-JWTの文字列はそのまま扱います。ロール別の認証、TLS、永続台帳による二重決済防止は変わりません。
+- A2A標準のData Partにデモ独自のJSONを載せる**アプリ定義プロファイル**であり、正式なAP2 A2A extensionの宣言・交渉は行いません。
 
 | ファイル | 役割・主なAPI |
 | --- | --- |
