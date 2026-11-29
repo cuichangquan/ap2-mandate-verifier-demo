@@ -162,14 +162,14 @@ Approval is saved before these four stages. Authority holds canonical approval d
 
 ## 6. Protocol and code map
 
-Published dependencies are **`ap2_mandate_verifier = 1.7.0`** and **`a2a-rails = 0.3.0`**, using `Gemfile.purchase` and its lockfile. Neither SDK source overlays nor gem modifications are used.
+Published dependencies are **`ap2_mandate_verifier = 1.7.0`** and **`a2a-rails = 0.5.1`**, using `Gemfile.purchase` and its lockfile. Neither SDK source overlays nor gem modifications are used.
 
 - The AP2 reference is pinned to **v0.2.0, commit `b4587ac1d055888a73b4b21750973cffba961793`**. Synthetic results do not establish general AP2 conformance or evidence from a real issuer.
 - Checkout uses `AP2MandateVerifier::ConditionalCheckout::PROFILE_REF` (`ap2.checkout.single_merchant_multi_item`). This scenario has one product, tea, while using the profile's quantity requirements.
 - Payment uses `AP2MandateVerifier::Payment::PROFILE_REF` (`ap2.payment.single.complete.1`). SDK results such as `verified_research` retain their scoped meaning; they are not production certification or complete specification conformance.
-- A2A uses **protocol 1.0**, JSON-RPC 2.0 envelopes and `A2A-Version: 1.0`. Gem version 0.3.0 does not mean A2A protocol 0.3.
+- A2A uses **protocol 1.0**, JSON-RPC 2.0 envelopes and `A2A-Version: 1.0`. The Gem and protocol have separate version numbers.
 - This **application-defined profile** uses a `SendMessage` text Part for a command, `message.metadata.purchase_demo` for AP2 payloads and a Task data Artifact for Hash results.
-- a2a-rails 0.3.0 accepts text input and retains metadata. Formal AP2 DataPart input, Agent Card extension declaration and extension negotiation are not implemented. **This demo does not claim formal AP2 A2A extension support.**
+- This demo continues to use text input and message metadata. Formal AP2 DataPart input, Agent Card extension declaration and extension negotiation are not implemented. **This demo does not claim formal AP2 A2A extension support.**
 
 | File | Responsibility and main APIs |
 | --- | --- |
