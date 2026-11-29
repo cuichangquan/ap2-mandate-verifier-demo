@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title description">
   <title id="title">AP2 / A2A purchase demo: three isolated roles</title>
-  <desc id="description">The user approves in the authority UI, published only on localhost through a UI bridge. Authority also joins the internal network; buyer and seller join only the internal network. Only authority holds the issuer private key. Authority provisions buyer and seller over separately authenticated TLS control routes. Buyer and seller exchange A2A 1.0 JSON-RPC with AP2 documents in metadata and data Artifacts. Each role has its own persistent volume. Seller maintains acceptance and processor ledgers. Public keys and the test CA are shared read-only.</desc>
+  <desc id="description">The user approves in the authority UI, published only on localhost through a UI bridge. Authority also joins the internal network; buyer and seller join only the internal network. Only authority holds the issuer private key. Authority provisions buyer and seller over separately authenticated TLS control routes. Buyer and seller exchange A2A 1.0 JSON-RPC with AP2 documents in JSON Data Parts and results in Data Artifacts. Each role has its own persistent volume. Seller maintains acceptance and processor ledgers. Public keys and the test CA are shared read-only.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#375b78"/></marker>
     <style>
@@ -16,7 +16,7 @@
   </defs>
   <rect width="1200" height="900" fill="#f5f8fc"/>
   <text class="title" x="40" y="45">購入Agent × 販売Agent / AP2 + A2A</text>
-  <text class="body" x="40" y="76">Synthetic local demo · 公開Gem AP2 SDK 1.7.0 / a2a-rails 0.3.0 · No real payments</text>
+  <text class="body" x="40" y="76">Synthetic local demo · 公開Gem AP2 SDK 1.7.0 / a2a-rails 0.5.1 · No real payments</text>
 
   <rect class="box" x="40" y="105" width="1120" height="80" rx="12" fill="#ffffff"/>
   <text class="heading" x="65" y="138">ユーザー / User</text>
@@ -59,7 +59,7 @@
 
   <path class="flow" d="M510 535 H682"/>
   <text class="label" x="538" y="512">HTTPS A2A 1.0</text>
-  <text class="small" x="534" y="559">text + metadata</text>
+  <text class="small" x="534" y="559">JSON Data Part</text>
   <path class="flow" d="M690 602 H518"/>
   <text class="small" x="536" y="627">data Artifact</text>
 

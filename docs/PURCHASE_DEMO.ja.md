@@ -162,14 +162,15 @@ docker compose -f compose.purchase.yml down -v
 
 ## 6. プロトコルとコードの対応
 
-使用する公開Gemは`ap2_mandate_verifier = 1.7.0`と`a2a-rails = 0.3.0`です。`Gemfile.purchase` / lockfileを使い、SDKソース差し替えやGemの変更はしません。
+使用する公開Gemは`ap2_mandate_verifier = 1.7.0`と`a2a-rails = 0.5.1`です。`Gemfile.purchase` / lockfileを使い、SDKソース差し替えやGemの変更はしません。
 
 - AP2の参照元は**v0.2.0、commit `b4587ac1d055888a73b4b21750973cffba961793`固定**です。合成デモの結果を一般的なAP2準拠や実Issuer由来の証明として扱いません。
 - Checkoutは`AP2MandateVerifier::ConditionalCheckout::PROFILE_REF`（`ap2.checkout.single_merchant_multi_item`）のmulti-item条件付きprofileです。この例の商品種類はお茶1種ですが、同profileの数量要件を使います。
 - Paymentは`AP2MandateVerifier::Payment::PROFILE_REF`（`ap2.payment.single.complete.1`）の標準Payment profileです。SDKの`verified_research`等の判定範囲を本番認証・全面的な仕様適合へ読み替えません。
-- A2Aは**protocol 1.0**、JSON-RPC 2.0 envelope、`A2A-Version: 1.0`です。Gem 0.3.0はA2A protocol 0.3を意味しません。
-- `SendMessage`のtext Partをコマンド、`message.metadata.purchase_demo`をAP2 payloadに使い、Hash結果をTaskのdata Artifactで返す**アプリ定義profile**です。
-- a2a-rails 0.3.0サーバーはtext入力を受け、メタデータを保持します。正式なAP2 DataPart入力、Agent Card extension宣言、extension negotiationは実装していません。**正式なAP2 A2A extension対応とは主張しません。**
+- A2Aは**protocol 1.0**、JSON-RPC 2.0 envelope、`A2A-Version: 1.0`です。Gemとプロトコルのバージョン番号は別です。
+- Buyerは`SendMessage`でJSON Data Partを1つ送ります。例: `{"data":{"command":"offer","payload":{"purchase_id":"..."}},"mediaType":"application/json"}`。`:purchase` Skillは入出力に`application/json`を宣言し、Handlerは正規化済みHashを確認して既存の購入処理へ渡します。結果はTaskのData Artifactで返します。
+- BuyerとSellerは同時に更新してください。旧text Part＋`metadata.purchase_demo`は受け付けません。外側のJSON形式は変わりますが、署名済みJWS・SD-JWTの文字列はそのまま扱います。ロール別の認証、TLS、永続台帳による二重決済防止は変わりません。
+- A2A標準のData Partにデモ独自のJSONを載せる**アプリ定義プロファイル**であり、正式なAP2 A2A extensionの宣言・交渉は行いません。
 
 | ファイル | 役割・主なAPI |
 | --- | --- |

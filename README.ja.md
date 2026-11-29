@@ -66,7 +66,7 @@ x86_64ホストでは`DEMO_ARCH=amd64`を選びます。**http://127.0.0.1:3000/
 
 ## A2A × AP2購入デモを起動する
 
-別のCompose構成で公開Gem`ap2_mandate_verifier 1.7.0`と`a2a-rails 0.3.0`を使います。どちらのGemも変更しません。authority・buyer・sellerは別プロセスで動き、Agent間はローカルの実HTTPSで通信します。
+別のCompose構成で公開Gem`ap2_mandate_verifier 1.7.0`と`a2a-rails 0.5.1`を使います。どちらのGemも変更しません。authority・buyer・sellerは別プロセスで動き、Agent間はローカルの実HTTPSで通信します。
 
 ```sh
 export COMPOSE_PROJECT_NAME=ap2-purchase-demo

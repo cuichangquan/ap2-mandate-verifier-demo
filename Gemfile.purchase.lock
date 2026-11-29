@@ -1,13 +1,14 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    a2a-rails (0.3.0)
+    a2a-rails (0.5.1)
       actionpack (>= 8.0, < 8.2)
       activejob (>= 8.0, < 8.2)
       agent2agent (~> 2.0.0)
       json (>= 2.19.9, < 3)
       rack (>= 3.0, < 4)
       railties (>= 8.0, < 8.2)
+      regexp_parser (~> 2.0, < 2.13.2)
     actionpack (8.1.4.1)
       actionview (= 8.1.4.1)
       activesupport (= 8.1.4.1)
@@ -261,7 +262,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  a2a-rails (= 0.3.0)
+  a2a-rails (= 0.5.1)
   actionpack (= 8.1.4.1)
   ap2_mandate_verifier (= 1.7.0)
   minitest (= 5.27.0)
@@ -270,7 +271,7 @@ DEPENDENCIES
   sqlite3 (= 2.10.2)
 
 CHECKSUMS
-  a2a-rails (0.3.0) sha256=90a7d8d32bdd19ebc97046a3307c483cc0798b06afcd79df4931cfc5a4ead40f
+  a2a-rails (0.5.1) sha256=c0848ea37d772dabc628b6e2b3be88187f5aeebea6d5107a3d5f81108085acb1
   actionpack (8.1.4.1) sha256=8c6f2e7cbd2653ef0539bde1ff20eb3e2e264e366affe56f0ba7f06d3670cb4b
   actionview (8.1.4.1) sha256=d25b4d9cf8d0c0195ffcfe8b2cf3fcbe6fea54fd7c17f1a9cb8182881463f12b
   activejob (8.1.4.1) sha256=82c4c9311ea1016d5f7f134a0c5f9b6527cad5a6237f5f3f60aa17984ef36229

@@ -43,8 +43,10 @@ module PurchaseDemo
         'jsonrpc' => '2.0', 'id' => id, 'method' => 'SendMessage',
         'params' => { 'message' => {
           'messageId' => SecureRandom.uuid, 'role' => 'ROLE_USER',
-          'parts' => [{ 'text' => command }],
-          'metadata' => { 'purchase_demo' => payload }
+          'parts' => [{
+            'data' => { 'command' => command, 'payload' => payload },
+            'mediaType' => 'application/json'
+          }]
         } }
       }, 'seller_a2a.token')
       unless result['jsonrpc'] == '2.0' && result['id'] == id && !result.key?('error') && result['result'].is_a?(Hash)

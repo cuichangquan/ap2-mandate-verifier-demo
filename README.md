@@ -66,7 +66,7 @@ The standard demo uses host port 3000 and the purchase demo uses 3100, so they c
 
 ## Run the A2A × AP2 purchase demo
 
-This separate Compose stack uses published `ap2_mandate_verifier 1.7.0` and `a2a-rails 0.3.0` without modifying either gem. Authority, buyer and seller run in separate processes; agent communication uses real local HTTPS.
+This separate Compose stack uses published `ap2_mandate_verifier 1.7.0` and `a2a-rails 0.5.1` without modifying either gem. Authority, buyer and seller run in separate processes; agent communication uses real local HTTPS.
 
 ```sh
 export COMPOSE_PROJECT_NAME=ap2-purchase-demo
