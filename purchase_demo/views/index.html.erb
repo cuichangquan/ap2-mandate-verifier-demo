@@ -66,6 +66,19 @@
         <% %w[ap2 app payment receipt].each_with_index do |stage, i| %>
           <div class="stage"><span class="number"><%= i + 1 %></span><div><h3><%= purchase_text("stages.#{stage}.title") %></h3><p><%= purchase_text("stages.#{stage}.description") %></p><span class="status" data-stage="<%= stage %>"><%= status_text(@purchase["#{stage}_status"]) %></span></div></div>
         <% end %>
+        <% completed = @purchase.values_at("scenario", "receipt_status") == ["valid", "receipt_success"] %>
+        <% over_budget = @purchase.values_at("scenario", "reason", "payment_status") == ["budget", "payment_refused", "not_started"] %>
+        <% if completed || over_budget %>
+          <p><%= purchase_text(completed ? "walkthrough.valid" : "walkthrough.budget") %></p>
+          <ul>
+            <li><a href="https://github.com/cuichangquan/ap2-mandate-verifier-demo/blob/56e9b07b1f918aaded0f4d7681ce128ba9cf0a9c/purchase_demo/protocol.rb#L117-L128"><%= purchase_text("walkthrough.issue") %></a></li>
+            <% if completed %>
+              <li><a href="https://github.com/cuichangquan/ap2-mandate-verifier-demo/blob/56e9b07b1f918aaded0f4d7681ce128ba9cf0a9c/purchase_demo/seller.rb#L89-L108"><%= purchase_text("walkthrough.run") %></a></li>
+            <% else %>
+              <li><a href="https://github.com/cuichangquan/ap2-mandate-verifier-demo/blob/56e9b07b1f918aaded0f4d7681ce128ba9cf0a9c/purchase_demo/buyer.rb#L30-L47"><%= purchase_text("walkthrough.stop") %></a></li>
+            <% end %>
+          </ul>
+        <% end %>
         <% if @purchase["reason"].present? %><p class="notice" data-purchase-reason><%= reason_text(@purchase["reason"]) %></p><% end %>
         <section class="diagnostics" aria-labelledby="diagnostics-title">
           <h3 id="diagnostics-title"><%= purchase_text("diagnostics.title") %></h3>
