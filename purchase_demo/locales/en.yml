@@ -1,6 +1,13 @@
 {
   "en": {
     "purchase": {
+      "walkthrough": {
+        "valid": "Three bags cost ¥2,400, within the approved ¥3,000. The seller checked the approval and ran the simulated payment. The buyer verified the Success Receipt.",
+        "budget": "Three bags cost ¥3,600, which exceeds the approved limit by ¥600. The SDK refused to issue the Payment Mandate. The buyer never sent the purchase request, so the simulated payment ran zero times.",
+        "issue": "Request a Payment Mandate from the SDK",
+        "run": "See the seller check the conditions and run the simulated payment",
+        "stop": "See the buyer stop after issuance is refused"
+      },
       "ui": {
         "page_title": "Tea Purchase Lab · Purchase delegation demo",
         "brand_description": "Purchase delegation sandbox",
